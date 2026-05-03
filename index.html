@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SmileForge • Premium Dental Care</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap"
+        rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&amp;family=Inter:wght@400;500;600&amp;display=swap');
+
+        :root {
+            --primary: #4A90E2;
+        }
+
+        .tail-container {
+            font-family: 'Inter', system_ui, sans-serif;
+        }
+
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        .hero-bg {
+            background: linear-gradient(135deg, #f8fafc 0%, #e0f2fe 100%);
+        }
+
+        .service-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+        }
+
+        .nav-link {
+            position: relative;
+        }
+
+        .nav-link:after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -2px;
+            left: 0;
+            background-color: #4A90E2;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover:after {
+            width: 100%;
+        }
+
+        .section-header {
+            position: relative;
+        }
+
+        .section-header:after {
+            content: '';
+            position: absolute;
+            width: 60px;
+            height: 3px;
+            background: linear-gradient(to right, #4A90E2, #60a5fa);
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 9999px;
+        }
+
+        .fade-in {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: all 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .testimonial-slide {
+            transition: transform 0.5s ease;
+        }
+    </style>
+</head>
+
+<body class="tail-container bg-zinc-50 text-zinc-800 overflow-x-hidden">
+    <!-- NAVBAR -->
+    <nav class="bg-white border-b sticky top-0 z-50 shadow-sm">
+        <div class="max-w-screen-2xl mx-auto">
+            <div class="px-6 py-5 flex justify-between items-center">
+                <div class="flex items-center gap-x-3">
+                    <div
+                        class="w-9 h-9 bg-[#4A90E2] rounded-2xl flex items-center justify-center text-white font-bold text-2xl leading-none pt-0.5">
+                        S</div>
+                    <div>
+                        <span class="heading-font text-2xl font-semibold tracking-tight">SmileForge</span>
+                    </div>
+                </div>
+
+                <div class="hidden md:flex items-center gap-x-8 text-sm font-medium">
+                    <a href="#" class="nav-link text-zinc-600 hover:text-[#4A90E2]">Services</a>
+                    <a href="#" class="nav-link text-zinc-600 hover:text-[#4A90E2]">About</a>
+                    <a href="#" class="nav-link text-zinc-600 hover:text-[#4A90E2]">Results</a>
+                    <a href="#" class="nav-link text-zinc-600 hover:text-[#4A90E2]">Reviews</a>
+                </div>
+
+                <div class="flex items-center gap-x-3">
+                    <button onclick="document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' })"
+                        class="hidden sm:flex items-center gap-x-2 px-6 py-3 text-sm font-semibold border border-zinc-300 rounded-3xl hover:border-[#4A90E2] transition-colors">
+                        <i class="fa-solid fa-phone"></i>
+                        <span>Call</span>
+                    </button>
+                    <button onclick="bookAppointment()"
+                        class="px-7 py-3.5 bg-[#4A90E2] hover:bg-[#3b7ac4] text-white rounded-3xl font-semibold text-sm flex items-center gap-x-2 transition-all active:scale-95">
+                        <i class="fa-solid fa-calendar"></i>
+                        <span>Book Now</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-bg pt-12 pb-16 md:pt-20">
+        <div class="max-w-screen-2xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
+            <div class="space-y-8">
+                <div class="inline-flex items-center gap-x-2 bg-white px-5 py-2 rounded-3xl shadow-sm text-sm">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="font-medium text-zinc-600">New Delhi • South Extension</span>
+                </div>
+
+                <h1
+                    class="heading-font text-5xl md:text-6xl leading-[1.1] font-semibold tracking-tighter text-zinc-900">
+                    Confident Smiles<br>Start Here
+                </h1>
+
+                <p class="text-xl text-zinc-600 max-w-md">
+                    Advanced dental care with cutting-edge technology. Pain-free treatments. Lifetime results.
+                </p>
+
+                <div class="flex flex-wrap gap-4">
+                    <button onclick="bookAppointment()"
+                        class="flex-1 md:flex-none px-10 py-5 bg-[#4A90E2] hover:bg-[#3578c2] text-white rounded-3xl font-semibold text-lg shadow-lg shadow-blue-200 flex items-center justify-center gap-x-3 transition-all active:scale-[0.97]">
+                        <i class="fa-solid fa-calendar-day"></i>
+                        Book Appointment
+                    </button>
+
+                    <a href="tel:+919876543210"
+                        class="flex-1 md:flex-none px-8 py-5 border-2 border-zinc-300 hover:border-zinc-400 rounded-3xl font-semibold text-lg flex items-center justify-center gap-x-3 transition-all">
+                        <i class="fa-solid fa-phone text-[#4A90E2]"></i>
+                        Call (98765) 43210
+                    </a>
+                </div>
+
+                <div class="flex items-center gap-x-8 text-sm">
+                    <div class="flex items-center gap-x-1.5">
+                        <div class="flex text-amber-400">★★★★★</div>
+                        <span class="font-semibold">4.98</span>
+                    </div>
+                    <div class="h-4 w-px bg-zinc-300"></div>
+                    <div>500+ smiles transformed this year</div>
+                </div>
+            </div>
+
+            <!-- Hero Image -->
+            <div class="relative">
+                <div
+                    class="aspect-square md:aspect-auto md:h-[520px] bg-zinc-200 rounded-[3rem] overflow-hidden shadow-2xl shadow-blue-100 relative">
+                    <img src="https://picsum.photos/id/1015/800/800" alt="Happy patient with beautiful smile"
+                        class="w-full h-full object-cover">
+                    <div class="absolute inset-0 bg-gradient-to-t from-black/30 via-transparent to-transparent"></div>
+
+                    <!-- Floating badge -->
+                    <div
+                        class="absolute bottom-8 left-8 bg-white rounded-3xl px-6 py-4 shadow-xl flex items-center gap-x-4">
+                        <div class="text-4xl">😁</div>
+                        <div>
+                            <div class="font-semibold">Dr. Priya Sharma</div>
+                            <div class="text-xs text-emerald-600 font-medium">BDS, MDS • 12+ Years</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Trust seals -->
+                <div
+                    class="absolute -bottom-6 -right-6 bg-white rounded-3xl px-6 py-5 shadow-xl flex flex-col items-center">
+                    <div class="flex text-emerald-500 text-2xl mb-1">✓</div>
+                    <div class="text-xs font-medium text-center leading-tight">
+                        ISO Certified<br>
+                        <span class="text-zinc-400">Sterilization Standards</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="max-w-screen-2xl mx-auto px-6 -mt-8">
+        <div class="bg-white rounded-3xl shadow-xl grid grid-cols-3 divide-x text-center py-8">
+            <div class="px-6">
+                <div class="text-3xl font-semibold text-[#4A90E2]">4.98</div>
+                <div class="flex justify-center text-amber-400 text-lg mb-1">★★★★★</div>
+                <div class="text-xs uppercase tracking-widest text-zinc-500 font-medium">Google Rating</div>
+            </div>
+            <div class="px-6">
+                <div class="text-3xl font-semibold text-[#4A90E2]">500+</div>
+                <div class="text-sm text-zinc-600 mt-1">Happy Patients</div>
+                <div class="text-xs uppercase tracking-widest text-zinc-500 font-medium">This Year</div>
+            </div>
+            <div class="px-6">
+                <div class="text-3xl font-semibold text-[#4A90E2]">12</div>
+                <div class="text-sm text-zinc-600 mt-1">Years Experience</div>
+                <div class="text-xs uppercase tracking-widest text-zinc-500 font-medium">Expert Team</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SERVICES -->
+    <section class="max-w-screen-2xl mx-auto px-6 py-24">
+        <div class="text-center mb-16">
+            <span class="px-5 py-2 bg-blue-50 text-[#4A90E2] text-sm font-medium rounded-3xl">Our Expertise</span>
+            <h2 class="heading-font text-4xl font-semibold mt-4">World-Class Dental Treatments</h2>
+        </div>
+
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-6">
+            <!-- Service 1 -->
+            <div class="service-card bg-white rounded-3xl p-8 border border-transparent hover:border-blue-100 group">
+                <div
+                    class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    ✨</div>
+                <h3 class="font-semibold text-xl mb-2">Teeth Whitening</h3>
+                <p class="text-zinc-600 text-[15px]">Hollywood smile in just 60 minutes with advanced laser technology.
+                </p>
+                <div class="mt-8 text-[#4A90E2] font-medium text-sm flex items-center gap-x-2">
+                    Starting ₹8,999 <span class="text-xs text-zinc-400">→</span>
+                </div>
+            </div>
+
+            <!-- Service 2 -->
+            <div class="service-card bg-white rounded-3xl p-8 border border-transparent hover:border-blue-100 group">
+                <div
+                    class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    🦷</div>
+                <h3 class="font-semibold text-xl mb-2">Clear Aligners</h3>
+                <p class="text-zinc-600 text-[15px]">Invisible braces. Straight teeth without anyone noticing.</p>
+                <div class="mt-8 text-[#4A90E2] font-medium text-sm flex items-center gap-x-2">
+                    Starting ₹45,000 <span class="text-xs text-zinc-400">→</span>
+                </div>
+            </div>
+
+            <!-- Service 3 -->
+            <div class="service-card bg-white rounded-3xl p-8 border border-transparent hover:border-blue-100 group">
+                <div
+                    class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    🔧</div>
+                <h3 class="font-semibold text-xl mb-2">Root Canal</h3>
+                <p class="text-zinc-600 text-[15px]">Painless single-visit root canals with latest rotary equipment.</p>
+                <div class="mt-8 text-[#4A90E2] font-medium text-sm flex items-center gap-x-2">
+                    Starting ₹4,999 <span class="text-xs text-zinc-400">→</span>
+                </div>
+            </div>
+
+            <!-- Service 4 -->
+            <div class="service-card bg-white rounded-3xl p-8 border border-transparent hover:border-blue-100 group">
+                <div
+                    class="w-14 h-14 bg-blue-50 rounded-2xl flex items-center justify-center text-3xl mb-6 group-hover:scale-110 transition-transform">
+                    🦴</div>
+                <h3 class="font-semibold text-xl mb-2">Dental Implants</h3>
+                <p class="text-zinc-600 text-[15px]">Permanent tooth replacement with 98% success rate.</p>
+                <div class="mt-8 text-[#4A90E2] font-medium text-sm flex items-center gap-x-2">
+                    Starting ₹24,999 <span class="text-xs text-zinc-400">→</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BEFORE / AFTER -->
+    <section class="bg-zinc-900 py-20 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="grid md:grid-cols-2 gap-16 items-center">
+                <div>
+                    <span class="text-blue-400 text-sm font-medium">REAL RESULTS</span>
+                    <h2 class="heading-font text-4xl font-semibold mt-3">Transformations That Speak For Themselves</h2>
+                    <p class="mt-6 text-zinc-400">See the dramatic difference our treatments make.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-zinc-800 rounded-3xl overflow-hidden">
+                        <img src="https://picsum.photos/id/201/600/400" alt="Before" class="w-full">
+                        <div class="p-4 text-center text-sm font-medium text-red-400">BEFORE</div>
+                    </div>
+                    <div class="bg-zinc-800 rounded-3xl overflow-hidden">
+                        <img src="https://picsum.photos/id/1015/600/400" alt="After" class="w-full">
+                        <div class="p-4 text-center text-sm font-medium text-emerald-400">AFTER • 8 Weeks</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT DOCTOR -->
+    <section class="max-w-screen-2xl mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-12 gap-16 items-center">
+            <div class="md:col-span-5">
+                <div class="rounded-[3rem] overflow-hidden shadow-2xl">
+                    <img src="https://picsum.photos/id/64/800/800" alt="Dr. Priya Sharma"
+                        class="w-full h-full object-cover">
+                </div>
+            </div>
+
+            <div class="md:col-span-7">
+                <div class="max-w-lg">
+                    <div class="flex items-center gap-x-3 mb-6">
+                        <div class="px-4 py-1 bg-emerald-100 text-emerald-700 text-xs font-semibold rounded-3xl">MDS •
+                            Prosthodontist</div>
+                    </div>
+                    <h2 class="heading-font text-4xl font-semibold">Dr. Priya Sharma</h2>
+                    <p class="text-[#4A90E2] font-medium">12+ Years • 4000+ Procedures</p>
+
+                    <div class="my-8 text-zinc-600 leading-relaxed">
+                        With advanced training from AIIMS and international certifications, Dr. Priya combines clinical
+                        excellence with genuine care.
+                        She believes every smile tells a story — and hers is helping you write a confident new chapter.
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex gap-x-4">
+                            <i class="fa-solid fa-check text-[#4A90E2] mt-1"></i>
+                            <div>Advanced Invisalign &amp; Implant Specialist</div>
+                        </div>
+                        <div class="flex gap-x-4">
+                            <i class="fa-solid fa-check text-[#4A90E2] mt-1"></i>
+                            <div>Pain-free procedures using sedation dentistry</div>
+                        </div>
+                        <div class="flex gap-x-4">
+                            <i class="fa-solid fa-check text-[#4A90E2] mt-1"></i>
+                            <div>Member, Indian Academy of Aesthetic Dentistry</div>
+                        </div>
+                    </div>
+
+                    <button onclick="bookAppointment()"
+                        class="mt-10 px-8 py-4 border-2 border-[#4A90E2] text-[#4A90E2] hover:bg-[#4A90E2] hover:text-white rounded-3xl font-semibold flex items-center gap-x-3 transition-all">
+                        Meet Dr. Priya →
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="bg-zinc-100 py-20">
+        <div class="max-w-screen-2xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <h2 class="heading-font text-4xl font-semibold">What Our Patients Say</h2>
+            </div>
+
+            <div id="testimonial-slider"
+                class="flex gap-8 overflow-x-auto snap-x snap-mandatory scrollbar-hide pb-8 -mx-2 px-2">
+                <!-- Populated by JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <div class="bg-gradient-to-r from-[#4A90E2] to-blue-600 py-16 text-white">
+        <div class="max-w-screen-2xl mx-auto px-6 text-center">
+            <h2 class="heading-font text-5xl font-semibold">Ready for your confident smile?</h2>
+            <p class="mt-4 text-blue-100 text-xl">First consultation is complimentary • Same day treatments available
+            </p>
+
+            <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+                <button onclick="bookAppointment()"
+                    class="px-12 py-7 bg-white text-[#4A90E2] rounded-3xl font-semibold text-xl shadow-2xl shadow-blue-900/30 flex items-center justify-center gap-x-4 hover:scale-105 transition-all">
+                    <i class="fa-solid fa-calendar"></i>
+                    Book Your Visit Today
+                </button>
+
+                <a href="https://wa.me/919876543210" target="_blank"
+                    class="px-12 py-7 border-2 border-white/70 hover:border-white rounded-3xl font-semibold text-xl flex items-center justify-center gap-x-4 transition-all">
+                    <i class="fa-brands fa-whatsapp text-2xl"></i>
+                    Chat on WhatsApp
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- CONTACT -->
+    <section id="contact-section" class="max-w-screen-2xl mx-auto px-6 py-24">
+        <div class="grid md:grid-cols-2 gap-16">
+            <!-- Form -->
+            <section id="contact-section" class="max-w-screen-2xl mx-auto px-6 py-24 bg-white">
+                <div class="max-w-2xl mx-auto">
+                    <div class="text-center mb-12">
+                        <h2 class="heading-font text-4xl font-semibold mb-3">Book Your Appointment</h2>
+                        <p class="text-zinc-600">Fill details and send request directly on WhatsApp</p>
+                    </div>
+
+                    <form id="appointmentForm" class="space-y-6">
+                        <div class="grid grid-cols-2 gap-6">
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Full Name *</label>
+                                <input type="text" id="name" required
+                                    class="w-full px-6 py-4 rounded-3xl border border-zinc-200 focus:border-[#4A90E2] outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium mb-2">Phone Number *</label>
+                                <input type="tel" id="phone" required
+                                    class="w-full px-6 py-4 rounded-3xl border border-zinc-200 focus:border-[#4A90E2] outline-none">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Preferred Date</label>
+                            <input type="date" id="date"
+                                class="w-full px-6 py-4 rounded-3xl border border-zinc-200 focus:border-[#4A90E2] outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-sm font-medium mb-2">Message (optional)</label>
+                            <textarea id="message" rows="4"
+                                class="w-full px-6 py-4 rounded-3xl border border-zinc-200 focus:border-[#4A90E2] outline-none resize-none"></textarea>
+                        </div>
+
+                        <button type="button" onclick="sendToWhatsApp()"
+                            class="w-full py-7 bg-[#25D366] hover:bg-[#20ba5c] text-white rounded-3xl font-semibold text-lg flex items-center justify-center gap-x-3 transition-all">
+                            <i class="fa-brands fa-whatsapp text-3xl"></i>
+                            Send Request on WhatsApp
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Info -->
+            <div class="bg-white p-10 rounded-3xl shadow-sm flex flex-col">
+                <div class="mb-auto">
+                    <h3 class="font-semibold text-2xl mb-6">Visit Our Clinic</h3>
+                    <div class="space-y-6">
+                        <div class="flex gap-x-5">
+                            <i class="fa-solid fa-location-dot text-2xl text-[#4A90E2] mt-1"></i>
+                            <div>
+                                <div class="font-medium">SmileForge Dental Studio</div>
+                                <div class="text-zinc-600 text-[15px]">B-12, South Extension Part-1<br>New Delhi, Delhi
+                                    110049</div>
+                            </div>
+                        </div>
+                        <div class="flex gap-x-5">
+                            <i class="fa-solid fa-phone text-2xl text-[#4A90E2] mt-1"></i>
+                            <div>
+                                <a href="tel:+919876543210" class="font-medium hover:text-[#4A90E2]">+91 98765 43210</a>
+                            </div>
+                        </div>
+                        <div class="flex gap-x-5">
+                            <i class="fa-solid fa-clock text-2xl text-[#4A90E2] mt-1"></i>
+                            <div class="text-zinc-600">
+                                Mon–Sat: 9:00 AM – 8:00 PM<br>
+                                Sunday: By Appointment
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Fake Map -->
+                <div class="mt-12 bg-zinc-200 h-64 rounded-3xl overflow-hidden relative">
+                    <img src="https://picsum.photos/id/1015/800/400" class="w-full h-full object-cover opacity-70"
+                        alt="Map">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="bg-white/90 px-6 py-3 rounded-2xl text-center text-sm font-medium shadow">
+                            📍 We are here
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-zinc-900 text-zinc-400">
+        <div class="max-w-screen-2xl mx-auto px-6 pt-20 pb-12">
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-y-12">
+                <div>
+                    <div class="flex items-center gap-x-3 text-white mb-6">
+                        <div class="w-8 h-8 bg-[#4A90E2] rounded-2xl flex items-center justify-center text-xl">S</div>
+                        <span class="heading-font text-3xl font-semibold">SmileForge</span>
+                    </div>
+                    <p class="text-sm leading-relaxed">Premium dental studio creating confident smiles since 2014.</p>
+                </div>
+
+                <div>
+                    <div class="font-medium text-white mb-6">Quick Links</div>
+                    <div class="space-y-3 text-sm">
+                        <div>Our Services</div>
+                        <div>Technology</div>
+                        <div>Patient Stories</div>
+                    </div>
+                </div>
+
+                <div>
+                    <div class="font-medium text-white mb-6">Legal</div>
+                    <div class="space-y-3 text-sm">
+                        <div>Privacy Policy</div>
+                        <div>Terms of Service</div>
+                    </div>
+                </div>
+
+                <div class="col-span-2">
+                    <div class="font-medium text-white mb-6">Follow Us</div>
+                    <div class="flex gap-x-6 text-3xl">
+                        <i class="fa-brands fa-instagram hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-facebook hover:text-white cursor-pointer"></i>
+                        <i class="fa-brands fa-youtube hover:text-white cursor-pointer"></i>
+                    </div>
+
+                    <div class="mt-12 text-xs leading-loose">
+                        © 2026 SmileForge Dental Studio<br>
+                        All rights reserved. Designed with care.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- STICKY MOBILE CTA -->
+    <div class="fixed bottom-0 left-0 right-0 md:hidden bg-white border-t shadow-2xl z-50">
+        <div class="flex">
+            <a href="tel:+919876543210"
+                class="flex-1 py-5 flex flex-col items-center justify-center text-xs font-medium border-r">
+                <i class="fa-solid fa-phone text-[#4A90E2] text-xl mb-1"></i>
+                CALL
+            </a>
+            <button onclick="bookAppointment()"
+                class="flex-1 py-5 bg-[#4A90E2] text-white font-semibold flex flex-col items-center justify-center text-xs">
+                <i class="fa-solid fa-calendar text-xl mb-1"></i>
+                BOOK NOW
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // Tailwind script already loaded
+
+        function initTailwind() {
+            // Already configured via CDN
+        }
+
+        // Testimonial Data
+        const testimonials = [
+            {
+                name: "Ananya Mehra",
+                location: "Greater Kailash",
+                text: "My Invisalign treatment was life-changing. The entire team made me feel so comfortable. My smile has never looked better!",
+                rating: 5,
+                image: "https://picsum.photos/id/64/200/200"
+            },
+            {
+                name: "Rohan Kapoor",
+                location: "Defence Colony",
+                text: "Got my dental implants done here. Zero pain and the results are incredible. Best dental experience I've ever had.",
+                rating: 5,
+                image: "https://picsum.photos/id/201/200/200"
+            },
+            {
+                name: "Sneha Patel",
+                location: "Lajpat Nagar",
+                text: "Teeth whitening in one sitting! My confidence has skyrocketed. Highly recommend Dr. Priya.",
+                rating: 5,
+                image: "https://picsum.photos/id/1005/200/200"
+            }
+        ];
+
+        // Render testimonials
+        function renderTestimonials() {
+            const container = document.getElementById('testimonial-slider');
+            container.innerHTML = '';
+
+            testimonials.forEach((t, index) => {
+                const div = document.createElement('div');
+                div.className = `min-w-[300px] md:min-w-[380px] bg-white rounded-3xl p-8 snap-center`;
+                div.innerHTML = `
+                    <div class="flex gap-x-4 items-center mb-6">
+                        <img src="${t.image}" class="w-12 h-12 rounded-2xl object-cover" alt="${t.name}">
+                        <div>
+                            <div class="font-semibold">${t.name}</div>
+                            <div class="text-xs text-zinc-500">${t.location}</div>
+                        </div>
+                    </div>
+                    <div class="text-amber-400 mb-4">${'★'.repeat(t.rating)}</div>
+                    <p class="text-zinc-600 leading-relaxed">"${t.text}"</p>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        // Fake form submission
+        function sendToWhatsApp() {
+            const name = document.getElementById('name').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const date = document.getElementById('date').value;
+            const message = document.getElementById('message').value.trim();
+
+            if (!name || !phone) {
+                alert("Please fill your Name and Phone Number");
+                return;
+            }
+
+            let text = `Hello Your Clinic,%0A%0A`;
+            text += `I want to book an appointment:%0A%0A`;
+            text += `👤 Name: ${name}%0A`;
+            text += `📞 Phone: ${phone}%0A`;
+            if (date) text += `📅 Preferred Date: ${date}%0A`;
+            if (message) text += `💬 Message: ${message}%0A`;
+
+            const whatsappURL = `https://wa.me/919292929292?text=${text}`;
+            window.open(whatsappURL, '_blank');
+        }
+
+        function bookAppointment() {
+            document.getElementById('contact-section').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Optional: Press Enter to submit
+        document.getElementById('appointmentForm').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                sendToWhatsApp();
+            }
+        });
+
+        // Scroll animations
+        function handleScrollAnimations() {
+            const elements = document.querySelectorAll('.fade-in');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, { threshold: 0.1 });
+
+            // Add fade-in class to sections
+            document.querySelectorAll('section').forEach((section, i) => {
+                if (i > 1) section.classList.add('fade-in');
+                observer.observe(section);
+            });
+        }
+
+        // Initialize everything
+        window.onload = function () {
+            renderTestimonials();
+            handleScrollAnimations();
+
+            // Keyboard support for accessibility
+            console.log('%c✅ SmileForge Premium Dental Website ready!', 'color:#4A90E2; font-family:monospace');
+        };
+    </script>
+</body>
+
+</html>
